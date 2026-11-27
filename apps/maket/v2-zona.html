@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Макет 2: Зона и маршрут</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=PT+Sans+Narrow:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#0F4C9C;--sign-d:#0A3770;--white:#FFFFFF;--grey:#F1F3F5;--ink:#1A1F26;--muted:#5B6672;--ring:#B9C6D6;--green:#1E7A4C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #E3E7EC}
+.mark{font:700 24px/1 "PT Sans Narrow",sans-serif;text-decoration:none;color:var(--sign)}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none}
+.phone{font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:44px 0}
+h1{font:700 clamp(30px,4.2vw,50px)/1.1 "Golos Text",sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.lead{font-size:19px;color:#2C3540;max-width:44ch;margin:0 0 28px}
+/* the route form styled as a Russian direction sign */
+.sign{background:var(--sign);color:#fff;border-radius:10px;padding:6px;box-shadow:0 0 0 3px #fff inset}
+.sign-in{border:3px solid #fff;border-radius:7px;padding:20px 20px 18px}
+.sign h2{font:700 26px/1.1 "PT Sans Narrow",sans-serif;margin:0 0 14px;letter-spacing:.01em}
+.row{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;margin:0 0 10px}
+.row label{font:700 18px "PT Sans Narrow",sans-serif}
+.row input{width:100%;padding:12px 12px;border:0;border-radius:4px;font:16px "Golos Text",sans-serif;color:var(--ink)}
+.sign button{margin-top:6px;width:100%;padding:15px;border:0;border-radius:5px;background:#fff;color:var(--sign);font:700 18px "Golos Text",sans-serif;cursor:pointer}
+.sign .alt{display:block;text-align:center;margin-top:12px;font-size:15px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.map{position:relative}
+.map svg{display:block;width:100%;height:auto}
+.ring{fill:none;stroke:var(--ring);stroke-width:1.5}
+.ring.zone{fill:#E8F1FB;stroke:var(--sign);stroke-width:2;stroke-dasharray:6 5}
+.ring.mkad{stroke:#7D8EA3;stroke-width:3}
+.ring.sad{fill:#fff;stroke:#7D8EA3;stroke-width:2}
+.lbl{font:500 13px "Golos Text",sans-serif;fill:var(--muted)}
+.town{fill:var(--sign)}
+.townt{font:500 14px "Golos Text",sans-serif;fill:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.cars{background:var(--grey);padding:48px 0}
+.cars h2{font:700 30px/1.2 "Golos Text",sans-serif;margin:0 0 24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.car h3{font:700 24px "Golos Text",sans-serif;margin:0}
+.car .t{font:700 40px/1.1 "PT Sans Narrow",sans-serif;color:var(--sign);margin:6px 0 10px}
+.car p{margin:0 0 6px;color:#2C3540}
+.extra{margin-top:36px;padding-top:24px;border-top:1px solid #D5DBE2}
+.extra ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.extra b{display:block;font-size:18px}
+.todo{background:#FFF4D6;border:1px dashed #C99A1B;padding:0 6px;border-radius:3px;font-size:.85em}
+.bar{display:none}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:20px;gap:24px}
+ .map{order:2}
+ header nav a:not(.phone){display:none}
+ .cols,.extra ul{grid-template-columns:1fr}
+ body{padding-bottom:70px}
+ .bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--sign-d);z-index:5}
+ .bar a{color:#fff;text-align:center;text-decoration:none;padding:12px 4px 14px;font-size:14px;font-weight:500}
+ .bar a.req{background:#fff;color:var(--sign);font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="mark" href="#">АРЕНДА24 МО</a>
+ <nav>
+  <a href="#">Машины</a><a href="#">Спецтехника</a><a href="#">Telegram</a>
+  <a class="phone" href="tel:+79151124212">+7 915 112-42-12</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>Грузоперевозки по Москве и области на Ford Transit и Caddy</h1>
+  <p class="lead">Напишите, откуда и куда везти. Подберём машину и пришлём расчёт с 08:00 до 18:00.</p>
+  <form class="sign" onsubmit="event.preventDefault()">
+   <div class="sign-in">
+    <h2>Куда едем?</h2>
+    <div class="row"><label for="f">Откуда</label><input id="f" placeholder="Химки, Учебная улица"></div>
+    <div class="row"><label for="t">Куда</label><input id="t" placeholder="Москва, адрес"></div>
+    <div class="row"><label for="w">Когда</label><input id="w" type="date"></div>
+    <button type="submit">Получить расчёт</button>
+    <a class="alt" href="#">или написать в Telegram</a>
+   </div>
+  </form>
+ </div>
+
+ <div class="map">
+  <svg viewBox="0 0 520 480" role="img" aria-label="Схема зоны работы: Москва и область до 50 км от МКАД">
+   <circle class="ring zone" cx="260" cy="240" r="215"/>
+   <circle class="ring mkad" cx="260" cy="240" r="92"/>
+   <circle class="ring sad" cx="260" cy="240" r="30"/>
+   <text class="lbl" x="260" y="245" text-anchor="middle">Садовое</text>
+   <text class="lbl" x="260" y="140" text-anchor="middle">МКАД</text>
+   <text class="lbl" x="260" y="40" text-anchor="middle" fill="#0F4C9C">50 км от МКАД</text>
+   <g>
+    <circle class="town" cx="222" cy="118" r="5"/><text class="townt" x="174" y="112">Химки</text>
+    <circle class="town" cx="302" cy="112" r="5"/><text class="townt" x="312" y="108">Мытищи</text>
+    <circle class="town" cx="342" cy="96" r="5"/><text class="townt" x="352" y="92">Королёв</text>
+    <circle class="town" cx="380" cy="228" r="5"/><text class="townt" x="390" y="232">Балашиха</text>
+    <circle class="town" cx="344" cy="322" r="5"/><text class="townt" x="354" y="330">Люберцы</text>
+    <circle class="town" cx="262" cy="410" r="5"/><text class="townt" x="272" y="418">Подольск</text>
+    <circle class="town" cx="164" cy="214" r="5"/><text class="townt" x="70" y="210">Красногорск</text>
+    <circle class="town" cx="140" cy="276" r="5"/><text class="townt" x="56" y="292">Одинцово</text>
+   </g>
+  </svg>
+  <div class="legend"><span><i style="background:#E8F1FB;border:2px dashed #0F4C9C"></i>Работаем</span><span><i style="background:#fff;border:2px solid #7D8EA3"></i>Внутри Садового <span class="todo">уточнить</span></span></div>
+ </div>
+</section>
+</div>
+
+<section class="cars">
+ <div class="wrap">
+  <h2>Наши машины</h2>
+  <div class="cols">
+   <div class="car"><h3>Ford Transit</h3><div class="t">до 2 т</div><p>Кузов <span class="todo">размеры</span></p><p>Переезды, мебель, стройматериалы</p></div>
+   <div class="car"><h3>Volkswagen Caddy</h3><div class="t">до 500 кг</div><p>Кузов <span class="todo">размеры</span></p><p>Коробки, бытовая техника, срочные доставки</p></div>
+  </div>
+  <div class="extra">
+   <h3>Спецтехника по запросу</h3>
+   <ul>
+    <li><b>Манипулятор</b>Борт 15 т, кран 5 т, вылет до 12 м</li>
+    <li><b>JCB 3CX</b>Экскаватор-погрузчик: траншеи, грунт</li>
+    <li><b>Bobcat S185</b>Мини-погрузчик: планировка, узкие проезды</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="bar" aria-label="Быстрая связь">
+ <a href="tel:+79151124212">Позвонить</a><a href="#">Telegram</a><a href="https://wa.me/79151124212">WhatsApp</a><a class="req" href="#">Заявка</a>
+</nav>
+</body>
+</html>

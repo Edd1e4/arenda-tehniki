@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Макет 3: Свой парк</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--graphite:#2E3338;--light:#F4F5F6;--yellow:#FFC21A;--steel:#6E7881;--white:#FFFFFF;--rule:#D9DDE1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--graphite);font:17px/1.55 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:20px;padding:16px 0}
+/* wordmark as a vehicle plate */
+.plate{display:inline-flex;align-items:stretch;border:2.5px solid var(--graphite);border-radius:6px;background:#fff;text-decoration:none;font-weight:800}
+.plate span{padding:5px 10px;font-size:20px;letter-spacing:.04em}
+.plate em{font-style:normal;border-left:2.5px solid var(--graphite);padding:3px 8px;font-size:13px;line-height:1.1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none;font-weight:600}
+.phone{font-weight:800;white-space:nowrap}
+.hero{position:relative;border-radius:14px;overflow:hidden;min-height:520px;display:grid;align-items:end;background:#C9CED3}
+.photo{position:absolute;inset:0;display:grid;place-items:center end;padding-right:8%;color:#59636C;font-weight:600;text-align:center;background:repeating-linear-gradient(135deg,#C9CED3 0 18px,#C2C8CD 18px 36px)}
+.photo small{display:block;font-weight:400}
+.panel{position:relative;background:var(--white);margin:24px;padding:28px;border-radius:10px;max-width:560px}
+h1{font:800 clamp(30px,4vw,46px)/1.08 Manrope,sans-serif;letter-spacing:-.025em;margin:0 0 14px}
+.lead{margin:0 0 22px;color:#454C53}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 24px;border-radius:8px;font-weight:800;text-decoration:none}
+.btn.primary{background:var(--yellow);color:var(--graphite)}
+.btn.ghost{border:2px solid var(--graphite)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--graphite);outline-offset:3px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:#454C53}
+.facts b{display:block;color:var(--graphite);font-size:17px}
+.fleet{padding:56px 0 24px}
+h2{font:800 32px/1.15 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 24px}
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.unit{background:#fff;border-radius:10px;overflow:hidden}
+.unit .img{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#E4E7EA 0 14px,#DEE2E5 14px 28px);display:grid;place-items:center;color:var(--steel);font-size:14px}
+.unit .txt{padding:16px 18px 20px}
+.unit h3{margin:0;font-size:20px;font-weight:800}
+.unit .cap{font-size:30px;font-weight:800;margin:2px 0 6px}
+.unit p{margin:0;color:#4D555C;font-size:15px}
+.unit.big .cap{font-size:40px}
+.crane{padding:40px 0 64px}
+.chart{background:#fff;border-radius:10px;padding:24px;display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center}
+.chart p{margin:0 0 10px;color:#4D555C}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:70px 1fr 64px;align-items:center;gap:10px;font-size:14px}
+.bars i{display:block;height:18px;background:var(--graphite);border-radius:2px}
+.todo{background:#FFF1C2;border:1px dashed #B88A00;padding:0 6px;border-radius:3px;font-size:.85em}
+.bar{display:none}
+@media (max-width:860px){
+ header nav a:not(.phone){display:none}
+ .hero{min-height:0;display:block}
+ .photo{position:relative;height:260px;place-items:center;padding:0 16px}
+ .panel{margin:0;border-radius:0}
+ .strip,.chart{grid-template-columns:1fr}
+ body{padding-bottom:70px}
+ .bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--graphite);z-index:5}
+ .bar a{color:#fff;text-align:center;text-decoration:none;padding:12px 4px 14px;font-size:14px;font-weight:600}
+ .bar a.req{background:var(--yellow);color:var(--graphite);font-weight:800}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="plate" href="#"><span>АРЕНДА24</span><em>МО<br>RUS</em></a>
+ <nav><a href="#">Машины</a><a href="#">Кран</a><a href="#">Telegram</a><a class="phone" href="tel:+79151124212">+7 915 112-42-12</a></nav>
+</header>
+
+<section class="hero">
+ <div class="photo">Фото вашего Ford Transit на объекте<small>сюда встанет ваше фото, без стоковых картинок</small></div>
+ <div class="panel">
+  <h1>Свои машины для перевозок и работ по Москве и области</h1>
+  <p class="lead">Ford Transit до 2 т, Volkswagen Caddy до 500 кг, манипулятор, экскаватор-погрузчик и мини-погрузчик. Рассчитаем стоимость под вашу задачу.</p>
+  <div class="actions"><a class="btn primary" href="#">Получить расчёт</a><a class="btn ghost" href="#">Написать в Telegram</a></div>
+  <div class="facts">
+   <div><b>с 08:00 до 18:00</b>принимаем заявки</div>
+   <div><b>до 50 км от МКАД</b>и Москва до Садового</div>
+  </div>
+ </div>
+</section>
+
+<section class="fleet">
+ <h2>Парк</h2>
+ <div class="strip">
+  <article class="unit big"><div class="img">фото Transit</div><div class="txt"><h3>Ford Transit</h3><div class="cap">до 2 т</div><p>Кузов <span class="todo">размеры</span>. Переезды, мебель, стройматериалы.</p></div></article>
+  <article class="unit"><div class="img">фото Caddy</div><div class="txt"><h3>VW Caddy</h3><div class="cap">до 500 кг</div><p>Коробки, техника, срочные доставки.</p></div></article>
+  <article class="unit"><div class="img">фото манипулятора</div><div class="txt"><h3>Манипулятор</h3><div class="cap">кран 5 т</div><p>Борт 15 т, вылет до 12 м.</p></div></article>
+ </div>
+ <p style="margin-top:16px;color:#4D555C">Также JCB 3CX и Bobcat S185 для земляных работ и планировки.</p>
+</section>
+
+<section class="crane">
+ <div class="chart">
+  <div>
+   <h2 style="margin-bottom:10px">Сколько поднимет кран</h2>
+   <p>Кран 5 т поднимает 5 т только рядом с машиной. Чем дальше стрела, тем меньше вес. Перед заказом скажите вес груза и расстояние от машины, и мы проверим по паспорту крана.</p>
+   <p><span class="todo">цифры ниже условные, заменим данными из паспорта КМУ</span></p>
+  </div>
+  <div class="bars" aria-label="Пример: допустимый вес по вылету стрелы">
+   <div><span>2 м</span><i style="width:100%"></i><span>[__] т</span></div>
+   <div><span>4 м</span><i style="width:72%"></i><span>[__] т</span></div>
+   <div><span>6 м</span><i style="width:50%"></i><span>[__] т</span></div>
+   <div><span>8 м</span><i style="width:36%"></i><span>[__] т</span></div>
+   <div><span>10 м</span><i style="width:26%"></i><span>[__] т</span></div>
+   <div><span>12 м</span><i style="width:18%"></i><span>[__] т</span></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<nav class="bar" aria-label="Быстрая связь">
+ <a href="tel:+79151124212">Позвонить</a><a href="#">Telegram</a><a href="https://wa.me/79151124212">WhatsApp</a><a class="req" href="#">Заявка</a>
+</nav>
+</body>
+</html>

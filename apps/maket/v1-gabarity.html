@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Макет 1: Габариты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F2;--ink:#142235;--blue:#1D4F91;--line:#9AA8B5;--amber:#E8A317;--paper:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:24px;padding:20px 0}
+.mark{font:700 20px/1 Unbounded,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.mark small{display:block;font:500 12px/1.3 Onest,sans-serif;letter-spacing:0;color:#4A5B6E;margin-top:4px}
+header nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+header nav a{text-decoration:none;font-weight:500}
+.phone{font-weight:700;font-size:19px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:40px 0 56px}
+h1{font:700 clamp(32px,4.6vw,54px)/1.08 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 20px;max-width:15ch}
+.lead{font-size:19px;max-width:46ch;margin:0 0 12px}
+.zone{color:#3A4B5E;margin:0 0 28px;max-width:46ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:6px;font:600 17px/1 Onest,sans-serif;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--blue);background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.drawing{background:var(--paper);border:1px solid #D3DBE1;border-radius:4px;padding:22px 22px 16px}
+.switch{display:flex;gap:6px;margin-bottom:14px}
+.switch button{font:600 15px Onest,sans-serif;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+svg [hidden]{display:none}
+.dim{stroke:var(--amber);stroke-width:1.5}
+.dimt{fill:#7A5A0B;font:600 13px Onest,sans-serif}
+.body{fill:none;stroke:var(--ink);stroke-width:2.5}
+.item{fill:#E3EAF2;stroke:var(--blue);stroke-width:1.5}
+.caption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px dashed var(--line);margin-top:10px;padding-top:12px;font-size:15px}
+.caption b{font:700 22px Unbounded,sans-serif;display:block}
+.todo{background:#FFF4D6;border:1px dashed var(--amber);padding:1px 6px;border-radius:3px;font-size:.85em;white-space:nowrap}
+section.fleet{background:var(--paper);padding:56px 0}
+h2{font:700 30px/1.2 Unbounded,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.sub{margin:0 0 28px;color:#3A4B5E}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:500;color:#5A6B7E;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:16px 12px;border-bottom:1px solid #DDE3E8;vertical-align:top}
+td:first-child{font:700 18px Unbounded,sans-serif;white-space:nowrap}
+tr.extra td:first-child{font-size:16px;color:#2B3D52}
+td a{font-weight:600;color:var(--blue)}
+.group td{padding-top:28px;font:500 15px Onest,sans-serif;color:#5A6B7E;border-bottom:none}
+.bar{display:none}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;gap:28px;padding-top:16px}
+ header nav a:not(.phone){display:none}
+ .mark small{display:none}
+ .phone{white-space:nowrap;font-size:17px}
+ table thead{display:none}
+ table,tbody,tr,td{display:block}
+ tr{border-bottom:1px solid #DDE3E8;padding:12px 0}
+ td{border:none;padding:4px 0}
+ .group{border:none}
+ body{padding-bottom:72px}
+ .bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--ink);z-index:5}
+ .bar a{color:#fff;text-align:center;text-decoration:none;padding:12px 4px 14px;font-size:14px;font-weight:600}
+ .bar a.req{background:var(--blue)}
+}
+@media (prefers-reduced-motion:no-preference){.items{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="mark" href="#">Аренда24 МО<small>Грузоперевозки и спецтехника</small></a>
+ <nav>
+  <a href="#fleet">Машины</a>
+  <a href="#">Зона работы</a>
+  <a href="#">Telegram</a>
+  <a class="phone" href="tel:+79151124212">+7 915 112-42-12</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>Перевезём груз по Москве и области</h1>
+  <p class="lead">Ford Transit до 2 т и Volkswagen Caddy до 500 кг. Подберём машину по весу и размерам груза и рассчитаем стоимость под вашу задачу.</p>
+  <p class="zone">Москва до Садового кольца и область до 50 км от МКАД. Принимаем заявки с 08:00 до 18:00.</p>
+  <div class="actions">
+   <a class="btn primary" href="#">Получить расчёт</a>
+   <a class="btn ghost" href="#">Написать в Telegram</a>
+  </div>
+ </div>
+
+ <div class="drawing" aria-label="Схема кузова">
+  <div class="switch" role="group" aria-label="Машина">
+   <button type="button" aria-pressed="true" data-car="transit">Ford Transit</button>
+   <button type="button" aria-pressed="false" data-car="caddy">VW Caddy</button>
+  </div>
+  <svg viewBox="0 0 560 270" role="img" aria-label="Кузов сбоку с размерами">
+   <!-- cargo box, side view -->
+   <rect id="box" class="body" x="40" y="40" width="440" height="170" rx="4"/>
+   <g class="items" id="items-transit">
+    <rect class="item" x="52" y="118" width="150" height="80" rx="6"/><text x="127" y="163" text-anchor="middle" class="dimt" fill="#1D4F91">диван</text>
+    <rect class="item" x="212" y="70" width="58" height="128" rx="3"/><text x="241" y="140" text-anchor="middle" class="dimt">холод.</text>
+    <rect class="item" x="280" y="148" width="50" height="50"/><rect class="item" x="334" y="148" width="50" height="50"/><rect class="item" x="388" y="148" width="50" height="50"/>
+    <rect class="item" x="280" y="96" width="50" height="50"/><rect class="item" x="334" y="96" width="50" height="50"/>
+    <text x="360" y="88" text-anchor="middle" class="dimt">коробки</text>
+   </g>
+   <g class="items" id="items-caddy" hidden>
+    <rect class="item" x="52" y="118" width="60" height="80" rx="3"/><text x="82" y="112" text-anchor="middle" class="dimt">стир.</text>
+    <rect class="item" x="122" y="148" width="50" height="50"/><rect class="item" x="176" y="148" width="50" height="50"/><rect class="item" x="122" y="96" width="50" height="50"/>
+    <text x="174" y="88" text-anchor="middle" class="dimt">коробки</text>
+   </g>
+   <!-- dimension lines -->
+   <line class="dim" x1="40" y1="236" x2="480" y2="236" id="dimL"/>
+   <line class="dim" x1="40" y1="228" x2="40" y2="244"/><line class="dim" x1="480" y1="228" x2="480" y2="244" id="dimLend"/>
+   <text class="dimt" x="260" y="258" text-anchor="middle" id="tL">длина [__] м</text>
+   <line class="dim" x1="510" y1="40" x2="510" y2="210"/>
+   <line class="dim" x1="502" y1="40" x2="518" y2="40"/><line class="dim" x1="502" y1="210" x2="518" y2="210"/>
+   <text class="dimt" x="524" y="130" transform="rotate(90 524 130)" text-anchor="middle">высота [__] м</text>
+  </svg>
+  <div class="caption">
+   <div><b id="cap">до 2 т</b><span id="capn">Ford Transit</span></div>
+   <div>Что поместится: <span id="fits">диван, холодильник, 10–15 коробок</span><br><span class="todo">уточнить после замера кузова</span></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<section class="fleet" id="fleet">
+ <div class="wrap">
+  <h2>Машины и техника</h2>
+  <p class="sub">Свои машины. Цена зависит от маршрута и задачи, поэтому считаем её под каждую заявку.</p>
+  <table>
+   <thead><tr><th>Машина</th><th>Сколько везёт или поднимает</th><th>Кузов и габариты</th><th>Для каких задач</th><th></th></tr></thead>
+   <tbody>
+    <tr><td>Ford Transit</td><td>до 2 т</td><td><span class="todo">размеры кузова</span></td><td>Переезд квартиры или офиса, стройматериалы, мебель</td><td><a href="#">Рассчитать</a></td></tr>
+    <tr><td>VW Caddy</td><td>до 500 кг</td><td><span class="todo">размеры кузова</span></td><td>Коробки, бытовая техника, срочная доставка</td><td><a href="#">Рассчитать</a></td></tr>
+    <tr class="group"><td colspan="5">Спецтехника по запросу</td></tr>
+    <tr class="extra"><td>Манипулятор</td><td>борт 15 т, кран 5 т</td><td>вылет стрелы до 12 м</td><td>Погрузка и перевозка блоков, контейнеров, техники</td><td><a href="#">Рассчитать</a></td></tr>
+    <tr class="extra"><td>JCB 3CX</td><td>экскаватор-погрузчик</td><td><span class="todo">навеска</span></td><td>Траншеи, котлованы, погрузка грунта</td><td><a href="#">Рассчитать</a></td></tr>
+    <tr class="extra"><td>Bobcat S185</td><td>мини-погрузчик</td><td><span class="todo">навеска, ширина</span></td><td>Планировка, уборка, работа в узких проездах</td><td><a href="#">Рассчитать</a></td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<nav class="bar" aria-label="Быстрая связь">
+ <a href="tel:+79151124212">Позвонить</a><a href="#">Telegram</a><a href="https://wa.me/79151124212">WhatsApp</a><a class="req" href="#">Заявка</a>
+</nav>
+
+<script>
+const data={transit:{cap:'до 2 т',name:'Ford Transit',fits:'диван, холодильник, 10–15 коробок',w:440},caddy:{cap:'до 500 кг',name:'VW Caddy',fits:'стиральная машина, 5–8 коробок',w:240}};
+document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>{
+ const c=b.dataset.car,d=data[c];
+ document.querySelectorAll('[data-car]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.getElementById('box').setAttribute('width',d.w);
+ document.getElementById('dimL').setAttribute('x2',40+d.w);
+ document.getElementById('dimLend').setAttribute('x1',40+d.w);document.getElementById('dimLend').setAttribute('x2',40+d.w);
+ document.getElementById('tL').setAttribute('x',40+d.w/2);
+ document.getElementById('items-transit').hidden=c!=='transit';
+ document.getElementById('items-caddy').hidden=c!=='caddy';
+ cap.textContent=d.cap;capn.textContent=d.name;fits.textContent=d.fits;
+}));
+</script>
+</body>
+</html>
